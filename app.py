@@ -62,8 +62,6 @@ except (OSError, ValueError, TypeError, KeyError, IndexError, OverflowError):
 if version("scikit-learn") != info["versions"]["scikit-learn"]:
     st.error("Versi scikit-learn berbeda. Pasang requirements.txt dari paket yang sama dengan model.")
     st.stop()
-if platform.python_version_tuple()[:2] != tuple(info["python"].split(".")[:2]):
-    st.warning("Model dilatih dengan Python " + info["python"] + ". Gunakan versi mayor dan minor yang sama bila terjadi kendala.")
 try:
     model = load_model(artifact, artifact.stat().st_mtime_ns)
 except Exception as exc:
